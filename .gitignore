@@ -6,3 +6,6 @@ hugo_stats.json
 
 # Files OneDrive/Windows drop into synced folders
 desktop.ini
+
+# R session history
+.Rhistory

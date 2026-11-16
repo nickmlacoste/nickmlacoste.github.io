@@ -19,7 +19,7 @@ publication_types: ["article"]
 publication: ""
 publication_short: ""
 
-abstract: We develop a difference-in-differences causal forest for estimating heterogeneous treatment effects in settings with continuous and/or time-varying treatment. We then apply this method to the case of U.S. charter schools. While prior research suggested charter school effectiveness was most closely associated with student demographics, we find that this mostly reflects low baseline achievement levels. Higher school funding is the only policy variable that seems to improve charter effectiveness, while two dozen other factors are unrelated to charter effects. Our results suggest that our data-driven methods better capture the many linear and nonlinear heterogeneity dimensions present in common policy settings. 
+abstract: We develop a difference-in-differences causal forest for estimating heterogeneous treatment effects in settings with continuous and/or time-varying treatment. We then apply this method to the case of U.S. charter schools. While prior research suggested charter school effectiveness was most closely associated with student demographics, we find that this mostly reflects low baseline achievement levels. Higher school funding is the only policy variable that seems to improve charter effectiveness, while two dozen other factors are unrelated to charter effects. Our results suggest that our flexible methods better capture the many linear and nonlinear heterogeneity dimensions present in common policy settings. 
 
 # Summary. An optional shortened abstract.
 summary: We extend causal forests to function in complex difference-in-differences settings. We then use our framework to estimate heterogeneity in the impacts of charter schools.
@@ -36,6 +36,7 @@ links:
 #- name: Custom Link
 #  url: '#' #http://example.org
 url_pdf: '' 
+url_supplement: 'supplement-charter-schools.pdf'
 url_code: 'https://github.com/nickmlacoste/Charter_School_Heterogeneity_Project'
 #url_dataset: '#'
 #url_poster: '#'

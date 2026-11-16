@@ -24,6 +24,7 @@ abstract:   Policy interventions– especially antipoverty– often provide soci
 summary: Gains to impact targeting in Microfinance.
 
 tags:
+- Heterogeneity
 - Microfinance 
 - Impact Targeting
 - Machine Learning
