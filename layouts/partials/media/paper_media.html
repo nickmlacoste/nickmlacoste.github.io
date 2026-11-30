@@ -1,0 +1,16 @@
+{{/* "In the Media" list on a paper's page: items in data/media.yaml whose `paper`
+     matches this paper's folder name. The related policy report is a button in
+     the page's link row instead (see page_links.html). */}}
+{{ if and (eq .Section "publication") .File }}
+  {{ $items := where (site.Data.media.media | default slice) "paper" .File.ContentBaseName }}
+  {{ with $items }}
+  <section class="media-list paper-media">
+    <h2 class="media-list-title">In the Media</h2>
+    <ul class="media-items">
+      {{ range sort . "date" "desc" }}
+        {{ partial "media/item.html" (dict "item" . "date_format" "January 2, 2006") }}
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,4 @@
+# Site override of the theme's social sharing links (X, Facebook, Email,
+# LinkedIn, WhatsApp) shown at the bottom of publication and other pages.
+# An empty list hides them everywhere.
+links: []

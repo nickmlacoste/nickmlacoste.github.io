@@ -110,3 +110,117 @@
   border: 1px solid rgb(229 231 235);
   border-radius: 0.5rem;
 }
+
+/* Policy Reports & Media tab, and the "In the Media" list on paper pages
+   (layouts/partials/blox/media-list.html, layouts/partials/media/). */
+.media-list-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: rgb(17 24 39);
+}
+.dark .media-list-title {
+  color: #fff;
+}
+.paper-media {
+  margin-top: 2.5rem;
+}
+.paper-media .media-list-title {
+  font-size: 1.5rem;
+}
+.media-list-intro {
+  margin-bottom: 1.5rem;
+  color: rgb(75 85 99);
+}
+.dark .media-list-intro {
+  color: rgb(156 163 175);
+}
+.media-topic {
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgb(var(--color-primary-700));
+  margin: 1.75rem 0 0.75rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgb(229 231 235);
+}
+.dark .media-topic {
+  color: rgb(var(--color-primary-300));
+  border-bottom-color: rgb(55 65 81);
+}
+.media-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.media-item {
+  padding: 0.875rem 0;
+  scroll-margin-top: 5rem;
+}
+.media-item + .media-item {
+  border-top: 1px solid rgb(243 244 246);
+}
+.dark .media-item + .media-item {
+  border-top-color: rgb(31 41 55);
+}
+/* Highlight the entry a "Policy Report" button jumped to */
+.media-item:target {
+  background: rgb(var(--color-primary-500) / 0.08);
+  border-radius: 0.5rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+.media-item-title {
+  font-weight: 600;
+  line-height: 1.4;
+}
+.media-item-title a {
+  color: rgb(var(--color-primary-700));
+  text-decoration: none;
+}
+.media-item-title a:hover {
+  text-decoration: underline;
+}
+.dark .media-item-title a {
+  color: rgb(var(--color-primary-300));
+}
+.media-item-meta {
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+  color: rgb(75 85 99);
+}
+.dark .media-item-meta {
+  color: rgb(156 163 175);
+}
+.media-item-outlet {
+  font-style: italic;
+}
+.media-item-note {
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+.media-item-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+.media-item-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: rgb(var(--color-primary-700));
+  text-decoration: none;
+}
+.media-item-links a:hover {
+  text-decoration: underline;
+}
+.dark .media-item-links a {
+  color: rgb(var(--color-primary-300));
+}
+.media-icon {
+  height: 1em;
+  width: 1em;
+}

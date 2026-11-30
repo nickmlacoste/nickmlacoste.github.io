@@ -1,0 +1,31 @@
+{{/* Site block: list one section of data/media.yaml (policy_reports or media), grouped by topic.
+     Usage in a landing page:
+       - block: media-list
+         id: policy-reports
+         content:
+           title: Policy Reports
+           section: policy_reports
+         design:
+           date_format: 'January 2006' */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $section := $block.content.section }}
+{{ $items := index site.Data.media $section | default slice }}
+{{ $fmt := $block.design.date_format | default "January 2, 2006" }}
+
+<div class="media-list max-w-prose mx-auto px-6">
+  {{ with $block.content.title }}<h2 class="media-list-title">{{ . }}</h2>{{ end }}
+  {{ with $block.content.text }}<div class="media-list-intro">{{ . | $page.RenderString }}</div>{{ end }}
+
+  {{ range site.Data.media.topics }}
+    {{ $topic := . }}
+    {{ with where $items "topic" $topic }}
+      <h3 class="media-topic">{{ $topic }}</h3>
+      <ul class="media-items">
+        {{ range sort . "date" "desc" }}
+          {{ partial "media/item.html" (dict "item" . "date_format" $fmt "anchor" true "show_paper" true) }}
+        {{ end }}
+      </ul>
+    {{ end }}
+  {{ end }}
+</div>

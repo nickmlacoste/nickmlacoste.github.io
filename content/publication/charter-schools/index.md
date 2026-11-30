@@ -1,10 +1,10 @@
 ---
-title: "Semiparametric Continuous Difference-in-Differences with Causal Forests: The Case of Charter School Effect Heterogeneity"
+title: "Where do Charter Schools Work and Why? Evidence from Continuous Difference-in-Differences Causal Forests"
 authors:
 - Feng Chen
 - Douglas N. Harris
 - admin
-date: "2026-11-08T00:00:00Z"
+date: "2026-11-30T00:00:00Z"
 doi: ""
 
 # Schedule page publish date (NOT publication's date).
@@ -19,7 +19,7 @@ publication_types: ["article"]
 publication: ""
 publication_short: ""
 
-abstract: We develop a difference-in-differences causal forest for estimating heterogeneous treatment effects in settings with continuous and/or time-varying treatment. We then apply this method to the case of U.S. charter schools. While prior research suggested charter school effectiveness was most closely associated with student demographics, we find that this mostly reflects low baseline achievement levels. Higher school funding is the only policy variable that seems to improve charter effectiveness, while two dozen other factors are unrelated to charter effects. Our results suggest that our flexible methods better capture the many linear and nonlinear heterogeneity dimensions present in common policy settings. 
+abstract: We study where charter schools are most (or least) effective by developing a difference-in-differences causal forest for estimating heterogeneous treatment effects in settings with continuous and/or time-varying treatment. While prior research suggested charter school effectiveness was most closely associated with student demographics, we find that this mostly reflects low baseline achievement levels. Higher school funding is the only policy variable that seems to improve charter effectiveness, while two dozen other factors are unrelated to charter effects. Our results suggest that our flexible methods better capture the many linear and nonlinear heterogeneity dimensions present in common policy settings. 
 
 # Summary. An optional shortened abstract.
 summary: We extend causal forests to function in complex difference-in-differences settings. We then use our framework to estimate heterogeneity in the impacts of charter schools.

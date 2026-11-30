@@ -1,0 +1,39 @@
+{{/* One policy report or media item from data/media.yaml.
+     Params: item, date_format, anchor (bool: give the entry an id so /policy-media/#id lands on it),
+     show_paper (bool: link to the related paper). */}}
+{{ $item := .item }}
+{{ $fmt := .date_format | default "January 2, 2006" }}
+
+{{ $pdf := "" }}
+{{ with $item.file }}
+  {{ $file := . }}
+  {{ with site.GetPage "/policy-media" }}
+    {{ with .Resources.GetMatch $file }}{{ $pdf = .RelPermalink }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $primary := $item.url | default $pdf }}
+
+<li class="media-item"{{ if .anchor }} id="{{ $item.id }}"{{ end }}>
+  <div class="media-item-title">
+    {{ with $primary }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $item.title }}</a>{{ else }}{{ $item.title }}{{ end }}
+  </div>
+  <div class="media-item-meta">
+    <span class="media-item-outlet">{{ $item.outlet }}</span>
+    {{- with $item.authors }} · {{ . }}{{ end -}}
+    {{- with $item.date }} · {{ (time.AsTime .).Format $fmt }}{{ end }}
+  </div>
+  {{ with $item.note }}<div class="media-item-note">{{ . }}</div>{{ end }}
+  {{ $paper := "" }}
+  {{ if .show_paper }}{{ with $item.paper }}{{ $paper = site.GetPage (printf "/publication/%s" .) }}{{ end }}{{ end }}
+  {{ if or (and $item.url $pdf) $paper }}
+  <div class="media-item-links">
+    {{ if and $item.url $pdf }}
+      <a href="{{ $item.url }}" target="_blank" rel="noopener">{{ partial "functions/get_icon" (dict "name" "arrow-top-right-on-square" "attributes" "class='media-icon'") }}Read online</a>
+      <a href="{{ $pdf }}" target="_blank" rel="noopener">{{ partial "functions/get_icon" (dict "name" "document-text" "attributes" "class='media-icon'") }}PDF</a>
+    {{ end }}
+    {{ with $paper }}
+      <a href="{{ .RelPermalink }}">{{ partial "functions/get_icon" (dict "name" "academic-cap" "attributes" "class='media-icon'") }}Related paper</a>
+    {{ end }}
+  </div>
+  {{ end }}
+</li>

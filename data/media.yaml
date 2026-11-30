@@ -1,0 +1,56 @@
+# Policy reports and media coverage.
+#
+# Each item is entered once here and appears in two places:
+#   1. The "Policy Reports & Media" tab (content/policy-media/), grouped by topic.
+#   2. The related paper's page under Papers, when `paper` is set. Use the
+#      paper's folder name in content/publication/ (e.g. charter-schools).
+#
+# Fields:
+#   id         Short unique slug. Used as the link anchor, e.g. /policy-media/#reach-charter-effectiveness
+#   topic      Must match one of the names in `topics` below.
+#   title      Title of the report or article.
+#   outlet     Publisher or news outlet.
+#   authors    (optional) Author line, e.g. for reports you co-wrote or articles by a journalist.
+#   date       YYYY-MM-DD. Items are listed newest first within each topic.
+#   url        (optional) Link to the original online version.
+#   file       (optional) PDF saved in content/policy-media/. Prefer `url` for news
+#              articles; host a copy only if the original is no longer online.
+#   paper      (optional) Folder name of the related paper.
+#   note       (optional) One-line description.
+
+# Topic order on the page. Add a topic here before using it below.
+topics:
+  - Education
+
+policy_reports:
+  - id: reach-charter-effectiveness
+    topic: Education
+    title: "Why Does Charter Effectiveness Vary So Much? Evidence from Hundreds of U.S. School Districts"
+    outlet: "National Center for Research on Education Access and Choice (REACH)"
+    authors: "Douglas N. Harris, Nicholas Lacoste, and Feng Chen"
+    date: "2026-11-01"
+    url: "https://reachcentered.org/publications/why-does-charter-effectiveness-vary-so-much-evidence-from-hundreds-of-u-s-school-districts"
+    file: "reach-charter-effectiveness-2026.pdf"
+    paper: charter-schools
+    note: "Policy brief summarizing where charter schools improve student outcomes and why."
+
+media:
+  - id: charterfolk-2026-11
+    topic: Education
+    title: "What We're Learning About Charter Schools"
+    outlet: "CharterFolk"
+    authors: "Noor Iqbal"
+    date: "2026-11-19"
+    url: "https://www.charterfolk.org/charterfolk-contributor-noor-iqbal-what-were-learning-about-charter-schools/"
+    paper: charter-schools
+    note: "Discusses our REACH study of charter school effect variation."
+
+  - id: edweek-2026-11
+    topic: Education
+    title: "What Happens to Student Achievement When a Charter School Opens Nearby?"
+    outlet: "Education Week"
+    authors: "Arianna Prothero"
+    date: "2026-11-12"
+    url: "https://www.edweek.org/policy-politics/what-happens-to-student-achievement-when-a-charter-school-opens-nearby/2026/11"
+    paper: charter-schools
+    note: "Covers our REACH study, with an interview with coauthor Douglas Harris."

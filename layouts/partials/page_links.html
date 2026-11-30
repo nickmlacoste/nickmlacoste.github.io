@@ -74,6 +74,16 @@
   {{ i18n "btn_dataset" }}
 </a>
 {{ end }}
+{{/* Site override: "Policy Report" button for each report in data/media.yaml whose `paper`
+     matches this paper's folder. Links to the report's entry on the Policy Reports & Media tab. */}}
+{{ with $page.File }}
+{{ range where (site.Data.media.policy_reports | default slice) "paper" .ContentBaseName }}
+<a class="hb-attachment-link {{ if $is_list }}hb-attachment-small{{else}}hb-attachment-large{{end}}" href="{{ printf "/policy-media/#%s" .id | relURL }}">
+  {{ partial "functions/get_icon" (dict "name" "document-chart-bar" "attributes" "style=\"height: 1em\" class='inline-block'") }}
+  Policy Report
+</a>
+{{ end }}
+{{ end }}
 {{ if $page.Params.projects }}
 {{ range $page.Params.projects }}
   {{ with (site.GetPage (printf "project/%s" .)) }}
