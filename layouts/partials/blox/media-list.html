@@ -1,4 +1,5 @@
-{{/* Site block: list one section of data/media.yaml (policy_reports or media), grouped by topic.
+{{/* Site block: list one section of data/media.yaml (policy_reports), grouped by topic.
+     Each report lists the news stories citing it ("In the media").
      Usage in a landing page:
        - block: media-list
          id: policy-reports
@@ -23,7 +24,7 @@
       <h3 class="media-topic">{{ $topic }}</h3>
       <ul class="media-items">
         {{ range sort . "date" "desc" }}
-          {{ partial "media/item.html" (dict "item" . "date_format" $fmt "anchor" true "show_paper" true) }}
+          {{ partial "media/item.html" (dict "item" . "date_format" $fmt "anchor" true "show_paper" true "show_coverage" true) }}
         {{ end }}
       </ul>
     {{ end }}

@@ -1,26 +1,31 @@
-# Policy reports and media coverage.
+# Policy reports, and the news coverage that cites them.
 #
-# Each item is entered once here and appears in two places:
-#   1. The "Policy Reports & Media" tab (content/policy-media/), grouped by topic.
-#   2. The related paper's page under Papers, when `paper` is set. Use the
-#      paper's folder name in content/publication/ (e.g. charter-schools).
+# Each report is entered once here and appears in two places:
+#   1. The "Policy Reports & Media" tab (content/policy-media/), grouped by topic,
+#      with an "In the media" list under any report that has coverage.
+#   2. The related paper's page under Papers, when `paper` is set: a "Policy Report"
+#      button, plus an "In the Media" section listing the report's coverage.
 #
-# Fields:
+# Report fields:
 #   id         Short unique slug. Used as the link anchor, e.g. /policy-media/#reach-charter-effectiveness
 #   topic      Must match one of the names in `topics` below.
-#   title      Title of the report or article.
-#   outlet     Publisher or news outlet.
-#   authors    (optional) Author line, e.g. for reports you co-wrote or articles by a journalist.
-#   date       YYYY-MM-DD. Items are listed newest first within each topic.
+#   title      Title of the report.
+#   subtitle   (optional) Shown in smaller type under the title.
+#   outlet     Publisher.
+#   authors    (optional) Author line.
+#   date       YYYY-MM-DD. Reports are listed newest first within each topic.
 #   url        (optional) Link to the original online version.
-#   file       (optional) PDF saved in content/policy-media/. Prefer `url` for news
-#              articles; host a copy only if the original is no longer online.
-#   paper      (optional) Folder name of the related paper.
+#   file       (optional) PDF saved in content/policy-media/.
+#   paper      (optional) Folder name of the related paper in content/publication/ (e.g. charter-schools).
 #   note       (optional) One-line description.
+#   media      (optional) News stories citing the report, each with:
+#                title, outlet, authors (optional), date (YYYY-MM-DD), url,
+#                note (optional; shown only on the paper page).
 
 # Topic order on the page. Add a topic here before using it below.
 topics:
   - Education
+  - Tax
 
 policy_reports:
   - id: reach-charter-effectiveness
@@ -33,24 +38,25 @@ policy_reports:
     file: "reach-charter-effectiveness-2026.pdf"
     paper: charter-schools
     note: "Policy brief summarizing where charter schools improve student outcomes and why."
+    media:
+      - title: "What We're Learning About Charter Schools"
+        outlet: "CharterFolk"
+        authors: "Noor Iqbal"
+        date: "2026-11-19"
+        url: "https://www.charterfolk.org/charterfolk-contributor-noor-iqbal-what-were-learning-about-charter-schools/"
+        note: "Discusses our REACH study of charter school effect variation."
+      - title: "What Happens to Student Achievement When a Charter School Opens Nearby?"
+        outlet: "Education Week"
+        authors: "Arianna Prothero"
+        date: "2026-11-12"
+        url: "https://www.edweek.org/policy-politics/what-happens-to-student-achievement-when-a-charter-school-opens-nearby/2026/11"
+        note: "Covers our REACH study, with an interview with coauthor Douglas Harris."
 
-media:
-  - id: charterfolk-2026-11
-    topic: Education
-    title: "What We're Learning About Charter Schools"
-    outlet: "CharterFolk"
-    authors: "Noor Iqbal"
-    date: "2026-11-19"
-    url: "https://www.charterfolk.org/charterfolk-contributor-noor-iqbal-what-were-learning-about-charter-schools/"
-    paper: charter-schools
-    note: "Discusses our REACH study of charter school effect variation."
-
-  - id: edweek-2026-11
-    topic: Education
-    title: "What Happens to Student Achievement When a Charter School Opens Nearby?"
-    outlet: "Education Week"
-    authors: "Arianna Prothero"
-    date: "2026-11-12"
-    url: "https://www.edweek.org/policy-politics/what-happens-to-student-achievement-when-a-charter-school-opens-nearby/2026/11"
-    paper: charter-schools
-    note: "Covers our REACH study, with an interview with coauthor Douglas Harris."
+  - id: hawaii-tax-review-commission-2026
+    topic: Tax
+    title: "A Full Analysis of Hawaiʻi's Tax System in 2026"
+    subtitle: "Tax Review Commission Final Report 2026"
+    outlet: "University of Hawaiʻi Economic Research Organization (UHERO), prepared for the Hawaiʻi Tax Review Commission"
+    authors: "Dylan T. Moore, Nicholas Lacoste, Sumit Ilamkar, and Timothy Malone"
+    date: "2026-11-21"
+    file: "UHERO-TRC-report-final.pdf"

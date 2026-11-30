@@ -1,6 +1,7 @@
 {{/* One policy report or media item from data/media.yaml.
      Params: item, date_format, anchor (bool: give the entry an id so /policy-media/#id lands on it),
-     show_paper (bool: link to the related paper). */}}
+     show_paper (bool: link to the related paper), show_coverage (bool: list the item's
+     `media` under it as "In the media"). */}}
 {{ $item := .item }}
 {{ $fmt := .date_format | default "January 2, 2006" }}
 
@@ -17,6 +18,7 @@
   <div class="media-item-title">
     {{ with $primary }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $item.title }}</a>{{ else }}{{ $item.title }}{{ end }}
   </div>
+  {{ with $item.subtitle }}<div class="media-item-subtitle">{{ . }}</div>{{ end }}
   <div class="media-item-meta">
     <span class="media-item-outlet">{{ $item.outlet }}</span>
     {{- with $item.authors }} · {{ . }}{{ end -}}
@@ -35,5 +37,24 @@
       <a href="{{ .RelPermalink }}">{{ partial "functions/get_icon" (dict "name" "academic-cap" "attributes" "class='media-icon'") }}Related paper</a>
     {{ end }}
   </div>
+  {{ end }}
+  {{ if .show_coverage }}
+  {{ with $item.media }}
+  <div class="media-coverage">
+    <div class="media-coverage-label">{{ partial "functions/get_icon" (dict "name" "newspaper" "attributes" "class='media-icon'") }}In the media</div>
+    <ul>
+      {{ range sort . "date" "desc" }}
+      <li>
+        <a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>
+        <span class="media-coverage-meta">
+          <span class="media-item-outlet">{{ .outlet }}</span>
+          {{- with .authors }} · {{ . }}{{ end -}}
+          {{- with .date }} · {{ (time.AsTime .).Format "January 2, 2006" }}{{ end }}
+        </span>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+  {{ end }}
   {{ end }}
 </li>

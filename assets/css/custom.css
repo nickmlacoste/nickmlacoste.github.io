@@ -111,7 +111,8 @@
   border-radius: 0.5rem;
 }
 
-/* Policy Reports & Media tab, and the "In the Media" list on paper pages
+/* Policy Reports & Media tab (reports with nested "In the media" coverage), and the
+   "In the Media" list on paper pages
    (layouts/partials/blox/media-list.html, layouts/partials/media/). */
 .media-list-title {
   font-size: 1.875rem;
@@ -223,4 +224,59 @@
 .media-icon {
   height: 1em;
   width: 1em;
+}
+.media-item-subtitle {
+  font-size: 0.95rem;
+  margin-top: 0.1rem;
+  color: rgb(55 65 81);
+}
+.dark .media-item-subtitle {
+  color: rgb(209 213 219);
+}
+/* "In the media" list nested under a policy report */
+.media-coverage {
+  margin-top: 0.75rem;
+  padding-left: 0.875rem;
+  border-left: 2px solid rgb(var(--color-primary-500) / 0.35);
+  font-size: 0.875rem;
+}
+.media-coverage-label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgb(75 85 99);
+  margin-bottom: 0.35rem;
+}
+.dark .media-coverage-label {
+  color: rgb(156 163 175);
+}
+.media-coverage ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.media-coverage li + li {
+  margin-top: 0.4rem;
+}
+.media-coverage a {
+  color: rgb(var(--color-primary-700));
+  text-decoration: none;
+  font-weight: 500;
+}
+.media-coverage a:hover {
+  text-decoration: underline;
+}
+.dark .media-coverage a {
+  color: rgb(var(--color-primary-300));
+}
+.media-coverage-meta {
+  display: block;
+  color: rgb(75 85 99);
+}
+.dark .media-coverage-meta {
+  color: rgb(156 163 175);
 }

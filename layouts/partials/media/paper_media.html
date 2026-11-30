@@ -1,8 +1,11 @@
-{{/* "In the Media" list on a paper's page: items in data/media.yaml whose `paper`
-     matches this paper's folder name. The related policy report is a button in
-     the page's link row instead (see page_links.html). */}}
+{{/* "In the Media" list on a paper's page: news coverage (the `media` list) of each report in
+     data/media.yaml whose `paper` matches this paper's folder name. The report itself is a
+     "Policy Report" button in the page's link row instead (see page_links.html). */}}
 {{ if and (eq .Section "publication") .File }}
-  {{ $items := where (site.Data.media.media | default slice) "paper" .File.ContentBaseName }}
+  {{ $items := slice }}
+  {{ range where (site.Data.media.policy_reports | default slice) "paper" .File.ContentBaseName }}
+    {{ range .media }}{{ $items = $items | append . }}{{ end }}
+  {{ end }}
   {{ with $items }}
   <section class="media-list paper-media">
     <h2 class="media-list-title">In the Media</h2>
