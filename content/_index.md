@@ -59,16 +59,38 @@ sections:
     design:
       view: article-grid
       columns: 2
+      spacing:
+        padding: ["6rem", 0, "1.5rem", 0]
   - block: collection
+    id: publications
     content:
-      title: All Research
+      title: Publications
       text: ""
+      count: 0
       filters:
         folders:
           - publication
+        publication_type: article-journal
         exclude_featured: false
     design:
       view: citation
+      spacing:
+        padding: ["1.5rem", 0, "1.5rem", 0]
+  - block: collection
+    id: working-papers
+    content:
+      title: Working Papers
+      text: ""
+      count: 0
+      filters:
+        folders:
+          - publication
+        exclude_publication_type: article-journal
+        exclude_featured: false
+    design:
+      view: citation
+      spacing:
+        padding: ["1.5rem", 0, "6rem", 0]
   #- block: collection
   #  id: talks
   #  content:
